@@ -24,6 +24,8 @@
  * limitations under the License.
  */
 
+import http from 'node:http';
+
 import { AirstageError, type FetchFunction } from './cloudClient.js';
 import { airstageDefaults, airstageParameters } from './constants.js';
 import { type AirstageParameters, isRecord } from './state.js';
@@ -71,7 +73,7 @@ export const lanParameterNamesBesidesModel: readonly string[] = [
 
 /** The options of the LAN client. */
 export interface AirstageLanOptions {
-  /** The fetch function. Defaults to the global fetch. */
+  /** The fetch function. Defaults to `postInOneWrite`: the adapter refuses a request sent with the global fetch. */
   fetch?: FetchFunction;
   /** The request timeout in ms. Defaults to 10 s. */
   timeoutMs?: number;
@@ -97,6 +99,32 @@ export function isValidMacAddress(value: unknown): value is string {
   return typeof value === 'string' && /^([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}$/.test(value.trim());
 }
 
+/**
+ * Send a request to an adapter with its headers and its body in one write
+ *
+ * The adapter reads a request from the first packet it receives: the global fetch (undici) sends the headers and the
+ * body in separate writes, and the adapter answers `{"result":"NG","error":"0002"}` to every such request. Node's
+ * `http.request` ended with the body writes them together, as the original plugin did.
+ *
+ * @param {string} url The URL, such as `http://192.168.1.10/GetParam`.
+ * @param {RequestInit} init The method, the headers, the body as a string and the abort signal.
+ * @returns {Promise<Response>} The answer, read whole.
+ */
+export async function postInOneWrite(url: string, init: RequestInit): Promise<Response> {
+  const body = typeof init.body === 'string' ? init.body : '';
+  const headers: Record<string, string | number> = { ...Object.fromEntries(new Headers(init.headers).entries()), 'Content-Length': Buffer.byteLength(body) };
+  return new Promise<Response>((resolve, reject) => {
+    const request = http.request(url, { method: init.method ?? 'POST', headers, signal: init.signal ?? undefined }, (response) => {
+      const chunks: Buffer[] = [];
+      response.on('data', (chunk: Buffer) => chunks.push(chunk));
+      response.on('error', reject);
+      response.on('end', () => resolve(new Response(Buffer.concat(chunks).toString('utf8'), { status: response.statusCode ?? 0 })));
+    });
+    request.on('error', reject);
+    request.end(body);
+  });
+}
+
 /** The LAN client: reads and writes the parameters of the adapters over plain HTTP. Calls run one at a time. */
 export class AirstageLanClient {
   private readonly fetchFunction: FetchFunction;
@@ -109,7 +137,7 @@ export class AirstageLanClient {
    * @param {AirstageLanOptions} [options] The fetch function and the timeout.
    */
   constructor(options: AirstageLanOptions = {}) {
-    this.fetchFunction = options.fetch ?? (async (url: string, init: RequestInit): Promise<Response> => fetch(url, init));
+    this.fetchFunction = options.fetch ?? postInOneWrite;
     this.timeoutMs = options.timeoutMs ?? 10_000;
   }
 

@@ -4,7 +4,10 @@
  * @author Valentin Krastev
  */
 
-import { AirstageLanClient, isValidMacAddress, lanDeviceIdOf, lanParameterNamesBesidesModel } from '../src/airstage/lanClient.js';
+import http from 'node:http';
+import type { AddressInfo } from 'node:net';
+
+import { AirstageLanClient, isValidMacAddress, lanDeviceIdOf, lanParameterNamesBesidesModel, postInOneWrite } from '../src/airstage/lanClient.js';
 import { createFakeLan, type FakeLan, lanDeviceId, lanHost, lanMac, lanWritesOf } from './fakeAirstage.js';
 
 describe('AirstageLanClient', () => {
@@ -78,5 +81,30 @@ describe('AirstageLanClient', () => {
     lan.fetch.mockResolvedValueOnce(new Response('{"result":"OK","value":{"iu_onoff":"1"}}', { status: 200 }));
     await client.setParameter('fe80::1', lanDeviceId, 'iu_onoff', '1');
     expect(lan.fetch.mock.calls.at(-1)?.[0]).toBe('http://[fe80::1]/SetParam');
+  });
+});
+
+describe('postInOneWrite', () => {
+  test('should send the body and its length, and give the answer as a Response', async () => {
+    let received = '';
+    let length: string | undefined;
+    const server = http.createServer((request, response) => {
+      length = request.headers['content-length'];
+      request.on('data', (chunk: Buffer) => (received += chunk.toString('utf8')));
+      request.on('end', () => response.end('{"result":"OK"}'));
+    });
+    await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+    const { port } = server.address() as AddressInfo;
+    const body = JSON.stringify({ device_id: 'A0B1C2D3E4F5', list: ['iu_onoff'] });
+    const response = await postInOneWrite(`http://127.0.0.1:${port}/GetParam`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body });
+    await new Promise<void>((resolve) => server.close(() => resolve()));
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('{"result":"OK"}');
+    expect(received).toBe(body);
+    expect(length).toBe(String(Buffer.byteLength(body)));
+  });
+
+  test('should reject when the adapter cannot be reached', async () => {
+    await expect(postInOneWrite('http://127.0.0.1:1/GetParam', { method: 'POST', body: '{}' })).rejects.toThrow();
   });
 });
