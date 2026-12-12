@@ -1,0 +1,16 @@
+# matterbridge-fujitsu-airstage changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-12-12
+
+### Added
+
+- First version, built from the Matterbridge plugin template 3.0.0 for Matterbridge 3.11.7.
+- LAN control of the Airstage Wi-Fi adapter (`/GetParam`, `/SetParam`), ported from homebridge-fujitsu-airstage 4.0.0: no Airstage account needed.
+- Optional Airstage cloud control (apiv1 sign-in, token refresh, device list, set_parameters_request), ported from homebridge-fujitsu-airstage 4.0.0, for units without a LAN address and as a fallback when a LAN unit does not answer.
+- One Matter endpoint per unit: Thermostat (default, plus a separate Fan device for the fan speed) or Room Air Conditioner (OnOff, Thermostat and FanControl on one endpoint).
+- System modes Off, Heat, Cool, Auto, Dry and Fan only; one set temperature shown on both setpoints; indoor temperature; fan speed Auto, Quiet, Low, Medium and High.
+- Polling of the LAN and of the cloud, with the unit marked unreachable when it does not answer.

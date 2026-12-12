@@ -1,0 +1,22 @@
+{
+  "name": "matterbridge-fujitsu-airstage",
+  "type": "DynamicPlatform",
+  "enableLanControl": true,
+  "lanDevices": [],
+  "lanTemperatureScale": "C",
+  "lanPollingInterval": 30,
+  "lanPollingIntervalUnits": "s",
+  "enableCloudControl": false,
+  "email": "",
+  "password": "",
+  "region": "eu",
+  "country": "",
+  "language": "en",
+  "cloudPollingInterval": 60,
+  "deviceType": "thermostat",
+  "enableFan": true,
+  "whiteList": [],
+  "blackList": [],
+  "debug": false,
+  "unregisterOnShutdown": false
+}

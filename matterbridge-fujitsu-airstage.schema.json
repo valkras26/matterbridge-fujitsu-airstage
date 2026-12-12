@@ -1,0 +1,166 @@
+{
+  "title": "Matterbridge Fujitsu Airstage",
+  "description": "matterbridge-fujitsu-airstage v. 0.1.0: Fujitsu General air conditioners with an Airstage Wi-Fi adapter, over the LAN (no account needed) or through the Airstage cloud",
+  "type": "object",
+  "required": [],
+  "properties": {
+    "name": {
+      "title": "Plugin Name",
+      "description": "Plugin name",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "type": {
+      "title": "Plugin Type",
+      "description": "Plugin type",
+      "type": "string",
+      "readOnly": true,
+      "ui:widget": "hidden"
+    },
+    "enableLanControl": {
+      "title": "Enable LAN control",
+      "description": "Control the units listed below directly over the local network. No Airstage account is needed for them.",
+      "type": "boolean",
+      "default": true
+    },
+    "lanDevices": {
+      "title": "LAN Devices",
+      "description": "The Airstage Wi-Fi adapters on your network: IP address (or host name) and MAC address. Give each adapter a fixed IP (DHCP reservation).",
+      "type": "array",
+      "items": {
+        "title": "LAN Device",
+        "type": "object",
+        "required": ["hostname", "macAddress"],
+        "properties": {
+          "displayName": {
+            "title": "Display Name",
+            "description": "The name shown in the Home app. Defaults to \"Airstage <MAC>\".",
+            "type": "string"
+          },
+          "hostname": {
+            "title": "IP Address / Hostname",
+            "type": "string"
+          },
+          "macAddress": {
+            "title": "MAC Address",
+            "description": "Such as 1C:CE:51:2C:A9:C9. The device ID sent to the adapter is this MAC without colons, in upper case.",
+            "type": "string",
+            "pattern": "^([A-Fa-f0-9]{2}:){5}[A-Fa-f0-9]{2}$"
+          }
+        }
+      }
+    },
+    "lanTemperatureScale": {
+      "title": "Temperature Scale",
+      "description": "The temperature unit the controllers show: Celsius (C, default) or Fahrenheit (F). The units always work in Celsius.",
+      "type": "string",
+      "enum": ["C", "F"],
+      "default": "C"
+    },
+    "lanPollingInterval": {
+      "title": "LAN Polling Interval (value)",
+      "description": "How often the LAN units are read. Set to 0 to disable polling. Minimum 5 seconds.",
+      "type": "integer",
+      "minimum": 0,
+      "default": 30
+    },
+    "lanPollingIntervalUnits": {
+      "title": "LAN Polling Interval (units)",
+      "description": "Seconds (s, default) or minutes (m).",
+      "type": "string",
+      "enum": ["s", "m"],
+      "default": "s"
+    },
+    "enableCloudControl": {
+      "title": "Enable Airstage cloud control",
+      "description": "Use the Airstage cloud for the units of your account that are not in LAN Devices, and as a fallback when a LAN unit does not answer.",
+      "type": "boolean",
+      "default": false
+    },
+    "email": {
+      "title": "Airstage Email",
+      "description": "The email of your Airstage account (cloud only).",
+      "type": "string",
+      "default": ""
+    },
+    "password": {
+      "title": "Airstage Password",
+      "description": "The password of your Airstage account (cloud only).",
+      "type": "string",
+      "default": "",
+      "ui:widget": "password"
+    },
+    "region": {
+      "title": "Region",
+      "description": "The region of your Airstage account (cloud only).",
+      "type": "string",
+      "enum": ["eu", "us"],
+      "default": "eu"
+    },
+    "country": {
+      "title": "Country",
+      "description": "The country of your Airstage account, as in the app, such as \"Bulgaria\" (cloud only).",
+      "type": "string",
+      "default": ""
+    },
+    "language": {
+      "title": "Language",
+      "description": "The language code of your Airstage account, such as \"en\" (cloud only).",
+      "type": "string",
+      "default": "en"
+    },
+    "cloudPollingInterval": {
+      "title": "Cloud Polling Interval",
+      "description": "How often the cloud is read, in SECONDS (the Homebridge plugin used minutes). Minimum 30, 0 disables. Polling too often may get your IP blocked by the Airstage cloud.",
+      "type": "integer",
+      "minimum": 0,
+      "default": 60
+    },
+    "deviceType": {
+      "title": "Device Type",
+      "description": "thermostat (default, best rendered by Apple Home; the fan speed is a separate Fan device) or airConditioner (Matter Room Air Conditioner with on/off and fan speed on the same device).",
+      "type": "string",
+      "enum": ["thermostat", "airConditioner"],
+      "default": "thermostat"
+    },
+    "enableFan": {
+      "title": "Enable fan control",
+      "description": "Expose the fan speed (Auto, Quiet, Low, Medium, High).",
+      "type": "boolean",
+      "default": true
+    },
+    "whiteList": {
+      "title": "White List",
+      "description": "Only the devices in the list will be exposed (name or device ID). If the list is empty, all the devices will be exposed.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "selectFrom": "name"
+    },
+    "blackList": {
+      "title": "Black List",
+      "description": "The devices in the list will not be exposed (name or device ID). If the list is empty, no devices will be excluded.",
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "uniqueItems": true,
+      "selectFrom": "name"
+    },
+    "debug": {
+      "title": "Enable Debug",
+      "description": "Enable debug mode for the plugin. Only for debugging purposes, not recommended for production use.",
+      "type": "boolean",
+      "default": false
+    },
+    "unregisterOnShutdown": {
+      "title": "Unregister On Shutdown",
+      "description": "Unregister all devices on shutdown. Only for debugging purposes, not recommended for production use.",
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
