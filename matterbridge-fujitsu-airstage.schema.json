@@ -130,6 +130,12 @@
       "type": "boolean",
       "default": true
     },
+    "fanAutoAsMedium": {
+      "title": "Show the Auto fan speed as Medium",
+      "description": "Show a unit whose fan is on Auto as Medium at 50 %. Apple Home has no fan Auto and locks the fan slider while the fan is on Auto.",
+      "type": "boolean",
+      "default": false
+    },
     "whiteList": {
       "title": "White List",
       "description": "Only the devices in the list will be exposed (name or device ID). If the list is empty, all the devices will be exposed.",

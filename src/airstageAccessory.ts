@@ -53,6 +53,8 @@ export interface AirstageAccessoryOptions {
   deviceType: AirstageDeviceType;
   /** Expose the fan speed. */
   enableFan: boolean;
+  /** Show the Auto fan speed as Medium at 50 %, for Apple Home, which locks the fan slider in Auto. */
+  fanAutoAsMedium?: boolean;
   /** The vendor ID of the bridged endpoints. */
   vendorId: number;
   /** How long controller changes are gathered before they are written, in ms. */
@@ -336,7 +338,7 @@ export class AirstageAccessory {
     const state = this.state;
     try {
       await this.pushThermostat(state);
-      const fanValues = stateToFan(state);
+      const fanValues = stateToFan(state, this.options.fanAutoAsMedium === true);
       const fanEndpoint = this.fanControlEndpoint;
       if (fanValues !== undefined && fanEndpoint !== undefined) {
         // PercentSetting first: Matter derives FanMode from it. Auto is set last, which clears PercentSetting.

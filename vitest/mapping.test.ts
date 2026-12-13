@@ -87,6 +87,8 @@ describe('state to Matter', () => {
     const base = decodeState(fixtureParameters());
     expect(stateToFan({ ...base, isOn: false })).toEqual({ fanMode: FanControl.FanMode.Off, percentSetting: 0, percentCurrent: 0 });
     expect(stateToFan({ ...base, fanSpeed: 'AUTO' })).toEqual({ fanMode: FanControl.FanMode.Auto, percentSetting: null, percentCurrent: 0 });
+    expect(stateToFan({ ...base, fanSpeed: 'AUTO' }, true)).toEqual({ fanMode: FanControl.FanMode.Medium, percentSetting: 50, percentCurrent: 50 });
+    expect(stateToFan({ ...base, fanSpeed: 'HIGH' }, true)?.percentSetting).toBe(100);
     expect(stateToFan({ ...base, fanSpeed: 'QUIET' })).toEqual({ fanMode: FanControl.FanMode.Low, percentSetting: 10, percentCurrent: 10 });
     expect(stateToFan({ ...base, fanSpeed: 'LOW' })?.fanMode).toBe(FanControl.FanMode.Low);
     expect(stateToFan({ ...base, fanSpeed: 'MEDIUM' })?.fanMode).toBe(FanControl.FanMode.Medium);

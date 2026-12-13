@@ -138,13 +138,20 @@ export function stateToThermostat(state: AirstageState): ThermostatValues {
 /**
  * Derive the FanControl attributes from the state of a unit
  *
+ * Edge case: Matter shows the Auto speed with a null PercentSetting, and Apple Home then locks the fan slider. With
+ * `autoAsMedium` the Auto speed is shown as Medium at 50 % instead, so the slider stays usable.
+ *
  * @param {AirstageState} state The state of the unit.
+ * @param {boolean} [autoAsMedium] Show the Auto speed as Medium at 50 % (option fanAutoAsMedium).
  * @returns {FanValues | undefined} Off when the unit is off, Auto for the Auto speed, else the percentage of the speed; undefined when unknown.
  */
-export function stateToFan(state: AirstageState): FanValues | undefined {
+export function stateToFan(state: AirstageState, autoAsMedium = false): FanValues | undefined {
   if (state.isOn === false) return { fanMode: FanControl.FanMode.Off, percentSetting: 0, percentCurrent: 0 };
   if (state.isOn !== true || state.fanSpeed === undefined) return undefined;
-  if (state.fanSpeed === 'AUTO') return { fanMode: FanControl.FanMode.Auto, percentSetting: null, percentCurrent: 0 };
+  if (state.fanSpeed === 'AUTO') {
+    if (autoAsMedium) return { fanMode: FanControl.FanMode.Medium, percentSetting: percentByFanSpeed.MEDIUM, percentCurrent: percentByFanSpeed.MEDIUM };
+    return { fanMode: FanControl.FanMode.Auto, percentSetting: null, percentCurrent: 0 };
+  }
   const percent = percentByFanSpeed[state.fanSpeed];
   const fanMode = percent <= 33 ? FanControl.FanMode.Low : percent <= 66 ? FanControl.FanMode.Medium : FanControl.FanMode.High;
   return { fanMode, percentSetting: percent, percentCurrent: percent };

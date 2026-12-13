@@ -61,6 +61,8 @@ export type AirstagePlatformConfig = BasePlatformConfig & {
   deviceType?: AirstageDeviceType;
   /** Expose the fan speed (default true). */
   enableFan?: boolean;
+  /** Show the Auto fan speed as Medium at 50 % (default false), for Apple Home, which locks the fan slider in Auto. */
+  fanAutoAsMedium?: boolean;
   whiteList?: string[];
   blackList?: string[];
 };
@@ -308,6 +310,7 @@ export class AirstagePlatform extends MatterbridgeDynamicPlatform {
     const accessory = new AirstageAccessory(device, connection, this.log, {
       deviceType,
       enableFan: this.config.enableFan ?? true,
+      fanAutoAsMedium: this.config.fanAutoAsMedium === true,
       vendorId: this.matterbridge.aggregatorVendorId,
       writeDelayMs: this.writeDelayMs,
       temperatureScale: this.config.lanTemperatureScale === 'F' ? 'F' : 'C',

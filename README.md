@@ -30,6 +30,10 @@ The Matter Thermostat device type does not allow a FanControl server cluster, so
 | `iu_indoor_tmp` ((°C × 100) + 5000) | `localTemperature` (null when the unit reports 65535)                                                                                                                                                                                                                    |
 | `iu_fan_spd` 0/2/5/8/11             | FanControl: Auto / Quiet (10 %) / Low (25 %) / Medium (50 %) / High (100 %). Writes: Auto mode → Auto; percent 1-16 Quiet, 17-33 Low, 34-66 Medium, 67-100 High; FanMode Low/Medium/High → Low/Medium/High; FanMode Off turns the unit off.                              |
 
+Apple Home has no fan Auto and locks the fan slider while the fan is on Auto (Matter shows Auto with no percentage). With `"fanAutoAsMedium": true`, a unit on Auto fan is shown as Medium at 50 % instead, so the slider keeps working; apps that show fan Auto then see Medium.
+
+Apple Home also sends Cool when Auto is picked on a Room Air Conditioner (`airConditioner`); Auto works with `thermostat`.
+
 The Homebridge extra switches (Economy, Powerful, Minimum heat, Energy saving fan, vertical airflow) are not exposed yet: the parameter codes are in `src/airstage/constants.ts`.
 
 ## Configuration
@@ -48,6 +52,7 @@ The Homebridge extra switches (Economy, Powerful, Minimum heat, Energy saving fa
   "enableCloudControl": false,
   "deviceType": "thermostat",
   "enableFan": true,
+  "fanAutoAsMedium": false,
   "whiteList": [],
   "blackList": [],
   "debug": false,
