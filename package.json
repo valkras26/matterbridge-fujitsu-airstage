@@ -4,7 +4,14 @@
   "description": "Matterbridge plugin for Fujitsu General air conditioners with an Airstage Wi-Fi adapter: local (LAN) control, Airstage cloud optional",
   "author": "Valentin Krastev",
   "license": "Apache-2.0",
-  "private": true,
+  "homepage": "https://github.com/valkras26/matterbridge-fujitsu-airstage#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/valkras26/matterbridge-fujitsu-airstage.git"
+  },
+  "bugs": {
+    "url": "https://github.com/valkras26/matterbridge-fujitsu-airstage/issues"
+  },
   "keywords": [
     "matterbridge",
     "plugin",

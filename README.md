@@ -94,17 +94,15 @@ Add your Airstage account and `"enableCloudControl": true`. Units listed in `lan
 - LAN units are read every `lanPollingInterval` (default 30 s). A unit that does not answer is marked unreachable (BridgedDeviceBasicInformation `reachable` false) and read again at the next poll; with the cloud configured, its state is read from the cloud instead, and writes go through the cloud.
 - Cloud tokens are refreshed 5 minutes before they expire; a rejected token triggers a new sign-in.
 
-## Install a local build in Matterbridge (Docker)
+## Install
 
-This package is not published to npm. Build it, pack it, and add the tarball to Matterbridge:
+In the Matterbridge frontend, open **Install plugins**, enter `matterbridge-fujitsu-airstage` and install it, then restart Matterbridge and add your units in the plugin configuration.
 
-```sh
-npm install
-npm run build
-npm pack            # matterbridge-fujitsu-airstage-0.1.0.tgz
-```
+From a terminal: `npm install -g matterbridge-fujitsu-airstage --omit=dev`, then `matterbridge -add matterbridge-fujitsu-airstage`.
 
-Copy the `.tgz` into a folder the Matterbridge container can see (for example its mounted `~/Matterbridge`), then in the container: `npm install -g <path>/matterbridge-fujitsu-airstage-0.1.0.tgz --omit=dev` and `matterbridge -add matterbridge-fujitsu-airstage`, or add the folder from the Matterbridge frontend. Restart Matterbridge and configure the plugin in the frontend.
+## Tested
+
+Tested on one unit with Matterbridge 3.11.7 and Apple Home, over the LAN: Heat, Cool, Off, set temperature and fan speed. The Airstage cloud mode has not been tested against a real account yet.
 
 ## Development
 
