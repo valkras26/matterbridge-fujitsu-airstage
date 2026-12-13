@@ -1,6 +1,6 @@
 {
   "name": "matterbridge-fujitsu-airstage",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Matterbridge plugin for Fujitsu General air conditioners with an Airstage Wi-Fi adapter: local (LAN) control, Airstage cloud optional",
   "author": "Valentin Krastev",
   "license": "Apache-2.0",

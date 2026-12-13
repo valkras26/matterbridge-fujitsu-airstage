@@ -4,7 +4,13 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - 2026-12-12
+## [0.1.1] - 2026-12-13
+
+### Changed
+
+- Releases are published to npm from GitHub Actions with npm trusted publishing (provenance). No code changes.
+
+## [0.1.0] - 2026-12-13
 
 ### Added
 
@@ -14,3 +20,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - One Matter endpoint per unit: Thermostat (default, plus a separate Fan device for the fan speed) or Room Air Conditioner (OnOff, Thermostat and FanControl on one endpoint).
 - System modes Off, Heat, Cool, Auto, Dry and Fan only; one set temperature shown on both setpoints; indoor temperature; fan speed Auto, Quiet, Low, Medium and High.
 - Polling of the LAN and of the cloud, with the unit marked unreachable when it does not answer.
+- Option `fanAutoAsMedium`: show the Auto fan speed as Medium, because Apple Home locks the fan slider while the fan is on Auto.
+
+### Fixed
+
+- LAN requests are sent to the adapter in one write: the adapter rejects a request whose body arrives in a separate write.
