@@ -1,7 +1,7 @@
 /**
  * @file vitest/fakeAirstage.ts
  * @description A fake Airstage cloud for the tests: a fetch function answering the apiv1 calls the way the original plugin expects.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 /* oxlint-disable typescript/no-unsafe-type-assertion */

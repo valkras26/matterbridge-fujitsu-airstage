@@ -1,7 +1,7 @@
 /**
  * @file vitest/lanClient.test.ts
  * @description This file contains the tests for the Airstage LAN client, against a mocked HTTP layer.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import http from 'node:http';

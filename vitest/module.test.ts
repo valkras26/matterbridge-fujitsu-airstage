@@ -1,7 +1,7 @@
 /**
  * @file vitest/module.test.ts
  * @description This file contains the tests for the Airstage platform with a LAN-only thermostat (no cloud credentials).
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 /**

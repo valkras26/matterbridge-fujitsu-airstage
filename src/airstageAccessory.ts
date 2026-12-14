@@ -1,12 +1,12 @@
 /**
  * @file src/airstageAccessory.ts
  * @description The Matter endpoints of one Airstage indoor unit, kept in sync with the unit (LAN or cloud) both ways.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.

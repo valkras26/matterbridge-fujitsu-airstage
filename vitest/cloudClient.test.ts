@@ -1,7 +1,7 @@
 /**
  * @file vitest/cloudClient.test.ts
  * @description This file contains the tests for the Airstage cloud client, against a mocked HTTP layer.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import { AirstageCloudClient, AirstageError } from '../src/airstage/cloudClient.js';

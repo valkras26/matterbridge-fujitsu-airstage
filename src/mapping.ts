@@ -1,12 +1,12 @@
 /**
  * @file src/mapping.ts
  * @description Maps the state of an Airstage indoor unit to Matter attributes, and Matter changes to Airstage parameter writes.
- * @author Valentin Krastev
+ * @author valkras26
  * @created 2026-12-12
  * @version 0.1.0
  * @license Apache-2.0
  *
- * Copyright 2026 Valentin Krastev.
+ * Copyright 2026 valkras26.
  *
  * Parts of the mode mapping follow homebridge-fujitsu-airstage (https://github.com/PatrickStankard/homebridge-fujitsu-airstage),
  * Copyright (c) 2024 Patrick Stankard, released under the MIT License. See NOTICE.

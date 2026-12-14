@@ -1,7 +1,7 @@
 /**
  * @file vitest/mapping.test.ts
  * @description This file contains the tests for the decoding of the Airstage state and its mapping to and from Matter.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 import { FanControl, Thermostat } from 'matterbridge/matter/clusters';

@@ -1,7 +1,7 @@
 /**
  * @file vitest/airConditioner.test.ts
  * @description This file contains the tests for the Room Air Conditioner device type, with the cloud as a second mode and as a fallback for the LAN.
- * @author Valentin Krastev
+ * @author valkras26
  */
 
 /**
