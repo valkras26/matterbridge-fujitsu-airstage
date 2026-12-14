@@ -59,7 +59,7 @@ describe('state to Matter', () => {
     expect(stateToThermostat({ ...base, operationMode: 'FAN' })).toMatchObject({
       systemMode: Thermostat.SystemMode.FanOnly,
       thermostatRunningMode: Thermostat.ThermostatRunningMode.Off,
-      thermostatRunningState: { heat: false, cool: false, fan: true },
+      thermostatRunningState: { heat: false, cool: false, fan: true, heatStage2: false, coolStage2: false, fanStage2: false, fanStage3: false },
     });
     // Auto: indoor 20.5 below set 22 runs as heat, above as cool
     expect(stateToThermostat({ ...base, operationMode: 'AUTO' })).toMatchObject({

@@ -202,6 +202,13 @@ describe('Airstage platform over the LAN', () => {
     expect(loggerLogSpy).not.toHaveBeenCalledWith(LogLevel.WARN, expect.stringContaining('could not update the Matter state'));
   });
 
+  it('should neither write nor log anything when a poll reads the same state', async () => {
+    loggerLogSpy.mockClear();
+    await instance.pollLan();
+    const lines = loggerLogSpy.mock.calls.filter(([, message]) => typeof message === 'string' && /(Set|Update) endpoint/.test(message));
+    expect(lines).toEqual([]);
+  });
+
   it('should mark the unit unreachable when the adapter does not answer, and reachable again when it does', async () => {
     const adapter = lan.adapters.get(lanHost);
     if (adapter === undefined) throw new Error('The adapter is missing');

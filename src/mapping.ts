@@ -45,7 +45,7 @@ export interface ThermostatValues {
   /** °C * 100, the set temperature clamped to the setpoint limits; used for both setpoints. */
   setpoint?: number;
   thermostatRunningMode?: Thermostat.ThermostatRunningMode;
-  thermostatRunningState?: { heat: boolean; cool: boolean; fan: boolean };
+  thermostatRunningState?: { heat: boolean; cool: boolean; fan: boolean; heatStage2: boolean; coolStage2: boolean; fanStage2: boolean; fanStage3: boolean };
 }
 
 /** The FanControl attributes derived from the state of a unit. */
@@ -101,6 +101,18 @@ export function toMatterSetpoint(celsius: number): number {
 }
 
 /**
+ * Build the ThermostatRunningState bitmap with every field the cluster stores, so it compares equal to the stored value when nothing changed
+ *
+ * @param {boolean} heat Whether the unit heats.
+ * @param {boolean} cool Whether the unit cools.
+ * @param {boolean} fan Whether the fan runs.
+ * @returns {NonNullable<ThermostatValues['thermostatRunningState']>} The running state, with the stage 2 and 3 fields false.
+ */
+function runningState(heat: boolean, cool: boolean, fan: boolean): NonNullable<ThermostatValues['thermostatRunningState']> {
+  return { heat, cool, fan, heatStage2: false, coolStage2: false, fanStage2: false, fanStage3: false };
+}
+
+/**
  * Derive the Thermostat attributes from the state of a unit
  *
  * Off when the unit is off; otherwise the operation mode (Auto, Cool, Heat, Dry, FanOnly). The running mode follows
@@ -117,7 +129,7 @@ export function stateToThermostat(state: AirstageState): ThermostatValues {
   if (state.isOn === false) {
     values.systemMode = Thermostat.SystemMode.Off;
     values.thermostatRunningMode = Thermostat.ThermostatRunningMode.Off;
-    values.thermostatRunningState = { heat: false, cool: false, fan: false };
+    values.thermostatRunningState = runningState(false, false, false);
     return values;
   }
   if (state.isOn !== true || state.operationMode === undefined) return values;
@@ -131,7 +143,7 @@ export function stateToThermostat(state: AirstageState): ThermostatValues {
     else if (delta < 0) running = Thermostat.ThermostatRunningMode.Heat;
   }
   values.thermostatRunningMode = running;
-  values.thermostatRunningState = { heat: running === Thermostat.ThermostatRunningMode.Heat, cool: running === Thermostat.ThermostatRunningMode.Cool, fan: true };
+  values.thermostatRunningState = runningState(running === Thermostat.ThermostatRunningMode.Heat, running === Thermostat.ThermostatRunningMode.Cool, true);
   return values;
 }
 

@@ -330,7 +330,7 @@ export class AirstageAccessory {
   }
 
   /**
-   * Show the current state on the endpoints
+   * Show the current state on the endpoints. Only the attributes that changed are written and logged, so a poll that reads the same state is silent.
    *
    * @returns {Promise<void>} Resolves when the attributes are updated.
    */
@@ -342,9 +342,9 @@ export class AirstageAccessory {
       const fanEndpoint = this.fanControlEndpoint;
       if (fanValues !== undefined && fanEndpoint !== undefined) {
         // PercentSetting first: Matter derives FanMode from it. Auto is set last, which clears PercentSetting.
-        if (fanValues.percentSetting !== null) await fanEndpoint.setAttribute(FanControl, 'percentSetting', fanValues.percentSetting, this.log);
-        await fanEndpoint.setAttribute(FanControl, 'fanMode', fanValues.fanMode, this.log);
-        await fanEndpoint.setAttribute(FanControl, 'percentCurrent', fanValues.percentCurrent, this.log);
+        if (fanValues.percentSetting !== null) await fanEndpoint.updateAttribute(FanControl, 'percentSetting', fanValues.percentSetting, this.log);
+        await fanEndpoint.updateAttribute(FanControl, 'fanMode', fanValues.fanMode, this.log);
+        await fanEndpoint.updateAttribute(FanControl, 'percentCurrent', fanValues.percentCurrent, this.log);
       }
     } catch (error) {
       this.log.warn(`"${this.name}" could not update the Matter state: ${error instanceof Error ? error.message : String(error)}`);
@@ -360,18 +360,18 @@ export class AirstageAccessory {
   private async pushThermostat(state: AirstageState): Promise<void> {
     const endpoint = this.endpoint;
     const values = stateToThermostat(state);
-    if (endpoint.hasClusterServer(OnOff) && state.isOn !== undefined) await endpoint.setAttribute(OnOff, 'onOff', state.isOn, this.log);
-    await endpoint.setAttribute(Thermostat, 'localTemperature', values.localTemperature, this.log);
+    if (endpoint.hasClusterServer(OnOff) && state.isOn !== undefined) await endpoint.updateAttribute(OnOff, 'onOff', state.isOn, this.log);
+    await endpoint.updateAttribute(Thermostat, 'localTemperature', values.localTemperature, this.log);
     if (values.setpoint !== undefined) {
       // Keep heating <= cooling at every step: raise the cooling setpoint first, lower the heating one first.
       const heating: unknown = endpoint.getAttribute(Thermostat, 'occupiedHeatingSetpoint');
       const order: Array<'occupiedCoolingSetpoint' | 'occupiedHeatingSetpoint'> =
         typeof heating === 'number' && values.setpoint > heating ? ['occupiedCoolingSetpoint', 'occupiedHeatingSetpoint'] : ['occupiedHeatingSetpoint', 'occupiedCoolingSetpoint'];
-      for (const attribute of order) await endpoint.setAttribute(Thermostat, attribute, values.setpoint, this.log);
+      for (const attribute of order) await endpoint.updateAttribute(Thermostat, attribute, values.setpoint, this.log);
     }
-    if (values.systemMode !== undefined) await endpoint.setAttribute(Thermostat, 'systemMode', values.systemMode, this.log);
-    if (values.thermostatRunningMode !== undefined) await endpoint.setAttribute(Thermostat, 'thermostatRunningMode', values.thermostatRunningMode, this.log);
-    if (values.thermostatRunningState !== undefined) await endpoint.setAttribute(Thermostat, 'thermostatRunningState', values.thermostatRunningState, this.log);
+    if (values.systemMode !== undefined) await endpoint.updateAttribute(Thermostat, 'systemMode', values.systemMode, this.log);
+    if (values.thermostatRunningMode !== undefined) await endpoint.updateAttribute(Thermostat, 'thermostatRunningMode', values.thermostatRunningMode, this.log);
+    if (values.thermostatRunningState !== undefined) await endpoint.updateAttribute(Thermostat, 'thermostatRunningState', values.thermostatRunningState, this.log);
   }
 
   /**
